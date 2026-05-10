@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIDA GROCERY | Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>NOIDA GROCERY ⚡</h1>
+        <input type="text" id="search" placeholder="Search items..." onkeyup="searchProds()">
+    </div>
+</header>
+
+<div class="container">
+    <div id="authBox" class="grid-two">
+        <div class="card" id="userUI">
+            <h3>👤 Customer Login</h3>
+            <input type="email" id="uE" placeholder="Email">
+            <input type="password" id="uP" placeholder="Password">
+            <button onclick="userLogin()">Login</button>
+            <button onclick="userReg()" class="btn-alt">Register</button>
+        </div>
+        <div class="card" id="adminUI">
+            <h3>🛡️ Admin Access</h3>
+            <input type="text" id="aI" placeholder="Admin ID">
+            <input type="password" id="aP" placeholder="Password">
+            <button onclick="adminLogin()" class="btn-dark">Admin Login</button>
+        </div>
+    </div>
+
+    <div id="shopBox">
+        <div class="grid-products" id="pDisplay"></div>
+        
+        <div class="grid-two" style="margin-top: 30px;">
+            <div class="card">
+                <h3>🛒 Checkout</h3>
+                <div id="cartData">Cart is empty</div>
+                <h2 class="price-text">Total: ₹<span id="total">0</span></h2>
+                <input type="text" id="cName" placeholder="Your Name">
+                <textarea id="cAd" placeholder="Delivery Address"></textarea>
+                <select id="pay" onchange="payUI()"></select>
+                <div id="payExtra" class="pay-box"></div>
+                <button class="btn-wa" onclick="orderWA()">🚀 Order via WhatsApp</button>
+            </div>
+            
+            <div class="card">
+                <h3>📞 Help & Support</h3>
+                <p style="font-size:13px; color:#666;">Need help with your order?</p>
+                <div class="support-links">
+                    <button onclick="contactSupport('care')" class="btn-support">🎧 Contact Support Care</button>
+                    <button onclick="contactSupport('delivery')" class="btn-support">🚚 Contact Delivery Partner</button>
+                </div>
+                <hr>
+                <h3>🚚 Tracking</h3>
+                <input type="text" id="tId" placeholder="Order ID">
+                <button onclick="track()">Track Order</button>
+                <div id="tRes" class="track-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-section" id="adminPanel">
+        <div class="admin-header">
+            <span><b>CONTROL PANEL v4.0</b></span>
+            <button onclick="location.reload()" class="btn-red">Logout</button>
+        </div>
+
+        <div class="grid-two">
+            <div class="card">
+                <h3>⚙️ Settings</h3>
+                <label>Main Support Number:</label>
+                <input type="tel" id="setWA" placeholder="Ex: 9289835188">
+                <label>Delivery Boy Number:</label>
+                <input type="tel" id="setDel" placeholder="Ex: 9876543210">
+                <input type="text" id="setUpi" placeholder="UPI ID">
+                <input type="file" id="setQr" accept="image/*">
+                <button onclick="saveSet()" class="btn-blue">Update Info</button>
+            </div>
+            
+            <div class="card">
+                <h3>📦 Inventory</h3>
+                <input type="text" id="pn" placeholder="Item Name">
+                <input type="number" id="pp" placeholder="Price">
+                <input type="file" id="pi" accept="image/*">
+                <button onclick="addP()" class="btn-green">Add Product</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tab-box">
+                <button class="tab-btn tab-active" id="t1" onclick="showTab('orders')">Orders</button>
+                <button class="tab-btn" id="t2" onclick="showTab('stock')">Inventory</button>
+                <button class="tab-btn" id="t3" onclick="showTab('customers')">Customers</button>
+            </div>
+            <input type="text" id="adminSearch" placeholder="Search..." onkeyup="adminFilter()">
+            <div id="adminWork"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
